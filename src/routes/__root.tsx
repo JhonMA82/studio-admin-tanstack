@@ -2,6 +2,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { StudioToastBridge } from "@/components/studio-toast-bridge";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
@@ -106,6 +107,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <PreferencesStoreProvider initialValues={PREFERENCE_DEFAULTS}>
             {children}
             <Toaster />
+            <StudioToastBridge />
           </PreferencesStoreProvider>
         </TooltipProvider>
         <TanStackDevtools

@@ -24,10 +24,12 @@ import { Route as mainDashboardChatRouteRouteImport } from './routes/(main)/dash
 import { Route as mainDashboardComingSoonRouteRouteImport } from './routes/(main)/dashboard/coming-soon/route'
 import { Route as mainDashboardCrmRouteRouteImport } from './routes/(main)/dashboard/crm/route'
 import { Route as mainDashboardCryptoRouteRouteImport } from './routes/(main)/dashboard/crypto/route'
+import { Route as mainDashboardCustomersRouteRouteImport } from './routes/(main)/dashboard/customers/route'
 import { Route as mainDashboardDefaultRouteRouteImport } from './routes/(main)/dashboard/default/route'
 import { Route as mainDashboardEcommerceRouteRouteImport } from './routes/(main)/dashboard/ecommerce/route'
 import { Route as mainDashboardFileManagerRouteRouteImport } from './routes/(main)/dashboard/file-manager/route'
 import { Route as mainDashboardFinanceRouteRouteImport } from './routes/(main)/dashboard/finance/route'
+import { Route as mainDashboardGalleryRouteRouteImport } from './routes/(main)/dashboard/gallery/route'
 import { Route as mainDashboardHrRouteRouteImport } from './routes/(main)/dashboard/hr/route'
 import { Route as mainDashboardInfrastructureRouteRouteImport } from './routes/(main)/dashboard/infrastructure/route'
 import { Route as mainDashboardInvoiceRouteRouteImport } from './routes/(main)/dashboard/invoice/route'
@@ -131,6 +133,12 @@ const mainDashboardCryptoRouteRoute =
     path: '/crypto',
     getParentRoute: () => mainDashboardRouteRoute,
   } as any)
+const mainDashboardCustomersRouteRoute =
+  mainDashboardCustomersRouteRouteImport.update({
+    id: '/customers',
+    path: '/customers',
+    getParentRoute: () => mainDashboardRouteRoute,
+  } as any)
 const mainDashboardDefaultRouteRoute =
   mainDashboardDefaultRouteRouteImport.update({
     id: '/default',
@@ -153,6 +161,12 @@ const mainDashboardFinanceRouteRoute =
   mainDashboardFinanceRouteRouteImport.update({
     id: '/finance',
     path: '/finance',
+    getParentRoute: () => mainDashboardRouteRoute,
+  } as any)
+const mainDashboardGalleryRouteRoute =
+  mainDashboardGalleryRouteRouteImport.update({
+    id: '/gallery',
+    path: '/gallery',
     getParentRoute: () => mainDashboardRouteRoute,
   } as any)
 const mainDashboardHrRouteRoute = mainDashboardHrRouteRouteImport.update({
@@ -293,10 +307,12 @@ export interface FileRoutesByFullPath {
   '/dashboard/coming-soon': typeof mainDashboardComingSoonRouteRoute
   '/dashboard/crm': typeof mainDashboardCrmRouteRoute
   '/dashboard/crypto': typeof mainDashboardCryptoRouteRoute
+  '/dashboard/customers': typeof mainDashboardCustomersRouteRoute
   '/dashboard/default': typeof mainDashboardDefaultRouteRoute
   '/dashboard/ecommerce': typeof mainDashboardEcommerceRouteRoute
   '/dashboard/file-manager': typeof mainDashboardFileManagerRouteRoute
   '/dashboard/finance': typeof mainDashboardFinanceRouteRoute
+  '/dashboard/gallery': typeof mainDashboardGalleryRouteRoute
   '/dashboard/hr': typeof mainDashboardHrRouteRoute
   '/dashboard/infrastructure': typeof mainDashboardInfrastructureRouteRoute
   '/dashboard/invoice': typeof mainDashboardInvoiceRouteRoute
@@ -335,10 +351,12 @@ export interface FileRoutesByTo {
   '/dashboard/coming-soon': typeof mainDashboardComingSoonRouteRoute
   '/dashboard/crm': typeof mainDashboardCrmRouteRoute
   '/dashboard/crypto': typeof mainDashboardCryptoRouteRoute
+  '/dashboard/customers': typeof mainDashboardCustomersRouteRoute
   '/dashboard/default': typeof mainDashboardDefaultRouteRoute
   '/dashboard/ecommerce': typeof mainDashboardEcommerceRouteRoute
   '/dashboard/file-manager': typeof mainDashboardFileManagerRouteRoute
   '/dashboard/finance': typeof mainDashboardFinanceRouteRoute
+  '/dashboard/gallery': typeof mainDashboardGalleryRouteRoute
   '/dashboard/hr': typeof mainDashboardHrRouteRoute
   '/dashboard/infrastructure': typeof mainDashboardInfrastructureRouteRoute
   '/dashboard/invoice': typeof mainDashboardInvoiceRouteRoute
@@ -379,10 +397,12 @@ export interface FileRoutesById {
   '/(main)/dashboard/coming-soon': typeof mainDashboardComingSoonRouteRoute
   '/(main)/dashboard/crm': typeof mainDashboardCrmRouteRoute
   '/(main)/dashboard/crypto': typeof mainDashboardCryptoRouteRoute
+  '/(main)/dashboard/customers': typeof mainDashboardCustomersRouteRoute
   '/(main)/dashboard/default': typeof mainDashboardDefaultRouteRoute
   '/(main)/dashboard/ecommerce': typeof mainDashboardEcommerceRouteRoute
   '/(main)/dashboard/file-manager': typeof mainDashboardFileManagerRouteRoute
   '/(main)/dashboard/finance': typeof mainDashboardFinanceRouteRoute
+  '/(main)/dashboard/gallery': typeof mainDashboardGalleryRouteRoute
   '/(main)/dashboard/hr': typeof mainDashboardHrRouteRoute
   '/(main)/dashboard/infrastructure': typeof mainDashboardInfrastructureRouteRoute
   '/(main)/dashboard/invoice': typeof mainDashboardInvoiceRouteRoute
@@ -424,10 +444,12 @@ export interface FileRouteTypes {
     | '/dashboard/coming-soon'
     | '/dashboard/crm'
     | '/dashboard/crypto'
+    | '/dashboard/customers'
     | '/dashboard/default'
     | '/dashboard/ecommerce'
     | '/dashboard/file-manager'
     | '/dashboard/finance'
+    | '/dashboard/gallery'
     | '/dashboard/hr'
     | '/dashboard/infrastructure'
     | '/dashboard/invoice'
@@ -466,10 +488,12 @@ export interface FileRouteTypes {
     | '/dashboard/coming-soon'
     | '/dashboard/crm'
     | '/dashboard/crypto'
+    | '/dashboard/customers'
     | '/dashboard/default'
     | '/dashboard/ecommerce'
     | '/dashboard/file-manager'
     | '/dashboard/finance'
+    | '/dashboard/gallery'
     | '/dashboard/hr'
     | '/dashboard/infrastructure'
     | '/dashboard/invoice'
@@ -509,10 +533,12 @@ export interface FileRouteTypes {
     | '/(main)/dashboard/coming-soon'
     | '/(main)/dashboard/crm'
     | '/(main)/dashboard/crypto'
+    | '/(main)/dashboard/customers'
     | '/(main)/dashboard/default'
     | '/(main)/dashboard/ecommerce'
     | '/(main)/dashboard/file-manager'
     | '/(main)/dashboard/finance'
+    | '/(main)/dashboard/gallery'
     | '/(main)/dashboard/hr'
     | '/(main)/dashboard/infrastructure'
     | '/(main)/dashboard/invoice'
@@ -657,6 +683,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof mainDashboardCryptoRouteRouteImport
       parentRoute: typeof mainDashboardRouteRoute
     }
+    '/(main)/dashboard/customers': {
+      id: '/(main)/dashboard/customers'
+      path: '/customers'
+      fullPath: '/dashboard/customers'
+      preLoaderRoute: typeof mainDashboardCustomersRouteRouteImport
+      parentRoute: typeof mainDashboardRouteRoute
+    }
     '/(main)/dashboard/default': {
       id: '/(main)/dashboard/default'
       path: '/default'
@@ -683,6 +716,13 @@ declare module '@tanstack/react-router' {
       path: '/finance'
       fullPath: '/dashboard/finance'
       preLoaderRoute: typeof mainDashboardFinanceRouteRouteImport
+      parentRoute: typeof mainDashboardRouteRoute
+    }
+    '/(main)/dashboard/gallery': {
+      id: '/(main)/dashboard/gallery'
+      path: '/gallery'
+      fullPath: '/dashboard/gallery'
+      preLoaderRoute: typeof mainDashboardGalleryRouteRouteImport
       parentRoute: typeof mainDashboardRouteRoute
     }
     '/(main)/dashboard/hr': {
@@ -850,10 +890,12 @@ interface mainDashboardRouteRouteChildren {
   mainDashboardComingSoonRouteRoute: typeof mainDashboardComingSoonRouteRoute
   mainDashboardCrmRouteRoute: typeof mainDashboardCrmRouteRoute
   mainDashboardCryptoRouteRoute: typeof mainDashboardCryptoRouteRoute
+  mainDashboardCustomersRouteRoute: typeof mainDashboardCustomersRouteRoute
   mainDashboardDefaultRouteRoute: typeof mainDashboardDefaultRouteRoute
   mainDashboardEcommerceRouteRoute: typeof mainDashboardEcommerceRouteRoute
   mainDashboardFileManagerRouteRoute: typeof mainDashboardFileManagerRouteRoute
   mainDashboardFinanceRouteRoute: typeof mainDashboardFinanceRouteRoute
+  mainDashboardGalleryRouteRoute: typeof mainDashboardGalleryRouteRoute
   mainDashboardHrRouteRoute: typeof mainDashboardHrRouteRoute
   mainDashboardInfrastructureRouteRoute: typeof mainDashboardInfrastructureRouteRoute
   mainDashboardInvoiceRouteRoute: typeof mainDashboardInvoiceRouteRoute
@@ -884,10 +926,12 @@ const mainDashboardRouteRouteChildren: mainDashboardRouteRouteChildren = {
   mainDashboardComingSoonRouteRoute: mainDashboardComingSoonRouteRoute,
   mainDashboardCrmRouteRoute: mainDashboardCrmRouteRoute,
   mainDashboardCryptoRouteRoute: mainDashboardCryptoRouteRoute,
+  mainDashboardCustomersRouteRoute: mainDashboardCustomersRouteRoute,
   mainDashboardDefaultRouteRoute: mainDashboardDefaultRouteRoute,
   mainDashboardEcommerceRouteRoute: mainDashboardEcommerceRouteRoute,
   mainDashboardFileManagerRouteRoute: mainDashboardFileManagerRouteRoute,
   mainDashboardFinanceRouteRoute: mainDashboardFinanceRouteRoute,
+  mainDashboardGalleryRouteRoute: mainDashboardGalleryRouteRoute,
   mainDashboardHrRouteRoute: mainDashboardHrRouteRoute,
   mainDashboardInfrastructureRouteRoute: mainDashboardInfrastructureRouteRoute,
   mainDashboardInvoiceRouteRoute: mainDashboardInvoiceRouteRoute,
