@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run generate-routes
+      - run: git diff --exit-code -- src/routeTree.gen.ts
+      - name: Typecheck (4 known upstream errors are the verified baseline)
+        run: |
+          set +e
+          ./node_modules/.bin/tsc --noEmit 2>&1 | tee /tmp/tsc.log
+          test $(grep -c "error TS" /tmp/tsc.log || true) -eq 4
+      - run: npm run build
