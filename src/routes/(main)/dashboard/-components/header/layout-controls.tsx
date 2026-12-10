@@ -65,7 +65,7 @@ export function LayoutControls() {
 
   return (
     <Popover>
-      <PopoverTrigger render={<Button size="icon" />}>
+      <PopoverTrigger render={<Button size="icon" aria-label="Layout preferences" />}>
         <Settings />
       </PopoverTrigger>
       <PopoverContent align="end">
@@ -85,7 +85,7 @@ export function LayoutControls() {
                   void onThemePresetChange(value as ThemePreset);
                 }}
               >
-                <SelectTrigger size="sm" className="w-full text-xs">
+                <SelectTrigger size="sm" aria-label="Theme preset" className="w-full text-xs">
                   <SelectValue className="items-center" placeholder="Preset" />
                 </SelectTrigger>
                 <SelectContent>
@@ -119,7 +119,7 @@ export function LayoutControls() {
                   void onFontChange(value as FontKey);
                 }}
               >
-                <SelectTrigger size="sm" className="w-full text-xs">
+                <SelectTrigger size="sm" aria-label="Font" className="w-full text-xs">
                   <SelectValue placeholder="Select font" />
                 </SelectTrigger>
                 <SelectContent>
@@ -281,7 +281,7 @@ export function LayoutControls() {
                   setPreference("layout", value as LayoutId);
                 }}
               >
-                <SelectTrigger size="sm" className="w-full text-xs"><SelectValue className="items-center" placeholder="Layout" /></SelectTrigger>
+                <SelectTrigger size="sm" aria-label="Layout" className="w-full text-xs"><SelectValue className="items-center" placeholder="Layout" /></SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
                     {["classic", "floating", "inset", "rail", "topnav", "hybrid", "double"].map((mode) => (

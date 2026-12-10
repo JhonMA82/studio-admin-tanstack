@@ -22,7 +22,7 @@ export function getCustomersColumns(handlers: CustomersColumnsHandlers): ColumnD
       cell: function ({ row }) {
         if (row.original.status === "active") return <Badge>Active</Badge>;
         if (row.original.status === "trial") return <Badge variant="secondary">Trial</Badge>;
-        return <Badge variant="destructive">Churned</Badge>;
+        return <Badge variant="outline" className="border-[var(--destructive)]/50 bg-[var(--destructive)]/10 text-foreground">Churned</Badge>;
       },
     },
     { accessorKey: "createdAt", header: "Created" },
