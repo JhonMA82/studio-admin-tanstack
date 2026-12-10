@@ -6,7 +6,8 @@ import { StudioToastBridge } from "@/components/studio-toast-bridge";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/config/app-config";
-import { fontRegistry } from "@/lib/fonts/registry";
+import { FontRuntime } from "@/components/font-runtime";
+import { fontKeys, fontRegistry } from "@/lib/fonts/registry";
 import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { ThemeBootScript } from "@/scripts/theme-boot";
 import { PreferencesStoreProvider } from "@/stores/preferences/preferences-provider";
@@ -47,10 +48,9 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: appCss,
       },
-      {
-        rel: "stylesheet",
-        href: fontRegistry[PREFERENCE_DEFAULTS.font].stylesheet,
-      },
+      ...fontKeys.map(function (key) {
+        return { rel: "stylesheet" as const, href: fontRegistry[key].stylesheet };
+      }),
       {
         rel: "icon",
         href: "/favicon.ico",
@@ -108,6 +108,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             {children}
             <Toaster />
             <StudioToastBridge />
+            <FontRuntime />
           </PreferencesStoreProvider>
         </TooltipProvider>
         <TanStackDevtools
