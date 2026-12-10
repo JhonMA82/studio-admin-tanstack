@@ -79,7 +79,7 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { theme_mode, theme_preset, content_layout, navbar_style, sidebar_variant, sidebar_collapsible, font } =
+  const { theme_mode, theme_preset, content_layout, navbar_style, sidebar_variant, sidebar_collapsible, font, density, layout } =
     PREFERENCE_DEFAULTS;
 
   return (
@@ -92,6 +92,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       data-sidebar-variant={sidebar_variant}
       data-sidebar-collapsible={sidebar_collapsible}
       data-font={font}
+      data-density={density}
+      data-layout={layout}
       suppressHydrationWarning
     >
       <head>

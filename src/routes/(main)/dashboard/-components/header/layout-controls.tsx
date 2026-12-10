@@ -7,7 +7,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { type FontKey, fontOptions } from "@/lib/fonts/registry";
-import type { ContentLayout, NavbarStyle, SidebarCollapsible, SidebarVariant } from "@/lib/preferences/layout";
+import { Link } from "@tanstack/react-router";
+
+import type { ContentLayout, DensityId, LayoutId, NavbarStyle, SidebarCollapsible, SidebarVariant } from "@/lib/preferences/layout";
 import { THEME_PRESET_OPTIONS, type ThemeMode, type ThemePreset } from "@/lib/preferences/theme";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
@@ -29,6 +31,8 @@ export function LayoutControls() {
     sidebar_variant: variant,
     sidebar_collapsible: collapsible,
     font,
+    density,
+    layout,
   } = values;
 
   const themePresetItems = THEME_PRESET_OPTIONS.map((preset) => ({
@@ -240,6 +244,56 @@ export function LayoutControls() {
                 </ToggleGroupItem>
               </ToggleGroup>
             </div>
+
+
+            <div className="space-y-1">
+              <Label className="text-xs font-medium">Density</Label>
+              <ToggleGroup
+                size="sm"
+                spacing={0}
+                variant="outline"
+                value={[density]}
+                onValueChange={([nextDensity]) => {
+                  if (!nextDensity) return;
+                  setPreference("density", nextDensity as DensityId);
+                }}
+              >
+                <ToggleGroupItem value="compact" aria-label="Toggle compact">Compact</ToggleGroupItem>
+                <ToggleGroupItem value="normal" aria-label="Toggle normal">Normal</ToggleGroupItem>
+                <ToggleGroupItem value="comfortable" aria-label="Toggle comfortable">Comfortable</ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs font-medium">Layout</Label>
+              <Select
+                items={[
+                  { value: "classic", label: "Classic" },
+                  { value: "floating", label: "Floating" },
+                  { value: "inset", label: "Inset" },
+                  { value: "rail", label: "Rail" },
+                  { value: "topnav", label: "Top navigation" },
+                  { value: "hybrid", label: "Hybrid" },
+                  { value: "double", label: "Double sidebar" },
+                ]}
+                value={layout}
+                onValueChange={(value) => {
+                  if (!value) return;
+                  setPreference("layout", value as LayoutId);
+                }}
+              >
+                <SelectTrigger size="sm" className="w-full text-xs"><SelectValue className="items-center" placeholder="Layout" /></SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {["classic", "floating", "inset", "rail", "topnav", "hybrid", "double"].map((mode) => (
+                      <SelectItem key={mode} className="text-xs capitalize" value={mode}>{mode}</SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+            <Button type="button" size="sm" variant="outline" className="w-full text-xs" render={<Link to="/dashboard/theme-studio" />}>
+              Open Theme Studio
+            </Button>
 
             <Button type="button" size="sm" variant="outline" className="w-full text-xs" onClick={resetPreferences}>
               Restore Defaults

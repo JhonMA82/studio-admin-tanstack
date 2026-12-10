@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 
 import { useShallow } from "zustand/react/shallow";
 
-import { AppLogo } from "@/components/app-logo";
+import { BrandedLogo } from "@/components/branded-logo";
+import { useBrandingConfig } from "@/studio-theme-engine/react/branding";
 import {
   Sidebar,
   SidebarContent,
@@ -22,6 +23,7 @@ import { NavUser } from "./nav-user";
 import { SupportCard } from "./support-card";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const branding = useBrandingConfig();
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({
       sidebarVariant: s.values.sidebar_variant,
@@ -39,8 +41,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to="/dashboard/default" />}>
-              <AppLogo />
-              <span className="text-base font-semibold">{APP_CONFIG.name}</span>
+              <BrandedLogo />
+              <span className="text-base font-semibold">{branding.name || APP_CONFIG.name}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

@@ -40,6 +40,7 @@ import { Route as mainDashboardProductsRouteRouteImport } from './routes/(main)/
 import { Route as mainDashboardProfileRouteRouteImport } from './routes/(main)/dashboard/profile/route'
 import { Route as mainDashboardRolesRouteRouteImport } from './routes/(main)/dashboard/roles/route'
 import { Route as mainDashboardTasksRouteRouteImport } from './routes/(main)/dashboard/tasks/route'
+import { Route as mainDashboardThemeStudioRouteRouteImport } from './routes/(main)/dashboard/theme-studio/route'
 import { Route as mainDashboardUsersRouteRouteImport } from './routes/(main)/dashboard/users/route'
 import { Route as mainAuthV1LoginRouteRouteImport } from './routes/(main)/auth/v1/login/route'
 import { Route as mainAuthV1RegisterRouteRouteImport } from './routes/(main)/auth/v1/register/route'
@@ -222,6 +223,12 @@ const mainDashboardTasksRouteRoute = mainDashboardTasksRouteRouteImport.update({
   path: '/tasks',
   getParentRoute: () => mainDashboardRouteRoute,
 } as any)
+const mainDashboardThemeStudioRouteRoute =
+  mainDashboardThemeStudioRouteRouteImport.update({
+    id: '/theme-studio',
+    path: '/theme-studio',
+    getParentRoute: () => mainDashboardRouteRoute,
+  } as any)
 const mainDashboardUsersRouteRoute = mainDashboardUsersRouteRouteImport.update({
   id: '/users',
   path: '/users',
@@ -302,6 +309,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/profile': typeof mainDashboardProfileRouteRoute
   '/dashboard/roles': typeof mainDashboardRolesRouteRoute
   '/dashboard/tasks': typeof mainDashboardTasksRouteRoute
+  '/dashboard/theme-studio': typeof mainDashboardThemeStudioRouteRoute
   '/dashboard/users': typeof mainDashboardUsersRouteRoute
   '/dashboard/$': typeof mainDashboardSplatRoute
   '/dashboard/': typeof mainDashboardIndexRoute
@@ -343,6 +351,7 @@ export interface FileRoutesByTo {
   '/dashboard/profile': typeof mainDashboardProfileRouteRoute
   '/dashboard/roles': typeof mainDashboardRolesRouteRoute
   '/dashboard/tasks': typeof mainDashboardTasksRouteRoute
+  '/dashboard/theme-studio': typeof mainDashboardThemeStudioRouteRoute
   '/dashboard/users': typeof mainDashboardUsersRouteRoute
   '/dashboard/$': typeof mainDashboardSplatRoute
   '/dashboard': typeof mainDashboardIndexRoute
@@ -386,6 +395,7 @@ export interface FileRoutesById {
   '/(main)/dashboard/profile': typeof mainDashboardProfileRouteRoute
   '/(main)/dashboard/roles': typeof mainDashboardRolesRouteRoute
   '/(main)/dashboard/tasks': typeof mainDashboardTasksRouteRoute
+  '/(main)/dashboard/theme-studio': typeof mainDashboardThemeStudioRouteRoute
   '/(main)/dashboard/users': typeof mainDashboardUsersRouteRoute
   '/(main)/dashboard/$': typeof mainDashboardSplatRoute
   '/(main)/dashboard/': typeof mainDashboardIndexRoute
@@ -430,6 +440,7 @@ export interface FileRouteTypes {
     | '/dashboard/profile'
     | '/dashboard/roles'
     | '/dashboard/tasks'
+    | '/dashboard/theme-studio'
     | '/dashboard/users'
     | '/dashboard/$'
     | '/dashboard/'
@@ -471,6 +482,7 @@ export interface FileRouteTypes {
     | '/dashboard/profile'
     | '/dashboard/roles'
     | '/dashboard/tasks'
+    | '/dashboard/theme-studio'
     | '/dashboard/users'
     | '/dashboard/$'
     | '/dashboard'
@@ -513,6 +525,7 @@ export interface FileRouteTypes {
     | '/(main)/dashboard/profile'
     | '/(main)/dashboard/roles'
     | '/(main)/dashboard/tasks'
+    | '/(main)/dashboard/theme-studio'
     | '/(main)/dashboard/users'
     | '/(main)/dashboard/$'
     | '/(main)/dashboard/'
@@ -756,6 +769,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof mainDashboardTasksRouteRouteImport
       parentRoute: typeof mainDashboardRouteRoute
     }
+    '/(main)/dashboard/theme-studio': {
+      id: '/(main)/dashboard/theme-studio'
+      path: '/theme-studio'
+      fullPath: '/dashboard/theme-studio'
+      preLoaderRoute: typeof mainDashboardThemeStudioRouteRouteImport
+      parentRoute: typeof mainDashboardRouteRoute
+    }
     '/(main)/dashboard/users': {
       id: '/(main)/dashboard/users'
       path: '/users'
@@ -846,6 +866,7 @@ interface mainDashboardRouteRouteChildren {
   mainDashboardProfileRouteRoute: typeof mainDashboardProfileRouteRoute
   mainDashboardRolesRouteRoute: typeof mainDashboardRolesRouteRoute
   mainDashboardTasksRouteRoute: typeof mainDashboardTasksRouteRoute
+  mainDashboardThemeStudioRouteRoute: typeof mainDashboardThemeStudioRouteRoute
   mainDashboardUsersRouteRoute: typeof mainDashboardUsersRouteRoute
   mainDashboardSplatRoute: typeof mainDashboardSplatRoute
   mainDashboardIndexRoute: typeof mainDashboardIndexRoute
@@ -880,6 +901,7 @@ const mainDashboardRouteRouteChildren: mainDashboardRouteRouteChildren = {
   mainDashboardProfileRouteRoute: mainDashboardProfileRouteRoute,
   mainDashboardRolesRouteRoute: mainDashboardRolesRouteRoute,
   mainDashboardTasksRouteRoute: mainDashboardTasksRouteRoute,
+  mainDashboardThemeStudioRouteRoute: mainDashboardThemeStudioRouteRoute,
   mainDashboardUsersRouteRoute: mainDashboardUsersRouteRoute,
   mainDashboardSplatRoute: mainDashboardSplatRoute,
   mainDashboardIndexRoute: mainDashboardIndexRoute,

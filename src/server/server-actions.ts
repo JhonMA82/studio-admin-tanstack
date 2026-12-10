@@ -65,6 +65,7 @@ const getDashboardLayoutServer = createServerFn({ method: "GET" }).handler(() =>
   defaultOpen: getCookie("sidebar_state") !== "false",
   variant: parsePreference("sidebar_variant", getCookie("sidebar_variant")?.trim()),
   collapsible: parsePreference("sidebar_collapsible", getCookie("sidebar_collapsible")?.trim()),
+  layout: parsePreference("layout", getCookie("layout")?.trim()),
 }));
 
 export async function getDashboardLayout() {

@@ -1,19 +1,25 @@
+
 import type { CSSProperties } from "react";
 
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { useShallow } from "zustand/react/shallow";
 
 import { cn } from "cn";
 
+import { BrandedLogo } from "@/components/branded-logo";
+import { APP_CONFIG } from "@/config/app-config";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { users } from "@/data/users";
 import { getDashboardLayout } from "@/server/server-actions";
+import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 import { AccountSwitcher } from "./-components/header/account-switcher";
 import { GitHubRepositoriesMenu } from "./-components/header/github-repositories-menu";
 import { LayoutControls } from "./-components/header/layout-controls";
 import { SearchDialog } from "./-components/header/search-dialog";
 import { ThemeSwitcher } from "./-components/header/theme-switcher";
+import { SecondaryNav, TopNav } from "./-components/header/top-nav";
 import { AppSidebar } from "./-components/sidebar/app-sidebar";
 
 export const Route = createFileRoute("/(main)/dashboard")({
@@ -22,18 +28,24 @@ export const Route = createFileRoute("/(main)/dashboard")({
 });
 
 function DashboardLayout() {
-  const { defaultOpen, variant, collapsible } = Route.useLoaderData();
+  const loaderData = Route.useLoaderData();
+  const live = usePreferencesStore(useShallow(function (s) {
+    return { layout: s.values.layout, isSynced: s.isSynced };
+  }));
+  const layoutMode = live.isSynced ? live.layout : loaderData.layout;
+  const variant = layoutMode === "floating" ? "floating" : layoutMode === "inset" ? "inset" : loaderData.variant;
+  const collapsible = layoutMode === "rail" ? "icon" : loaderData.collapsible;
+  const defaultOpen = layoutMode === "rail" ? false : loaderData.defaultOpen;
+  const showSidebar = layoutMode !== "topnav";
+  const showTopNav = layoutMode === "topnav" || layoutMode === "hybrid";
 
   return (
     <SidebarProvider
       defaultOpen={defaultOpen}
-      style={
-        {
-          "--sidebar-width": "calc(var(--spacing) * 68)",
-        } as CSSProperties
-      }
+      style={{ "--sidebar-width": "calc(var(--spacing) * 68)" } as CSSProperties}
     >
-      <AppSidebar variant={variant} collapsible={collapsible} />
+      {showSidebar ? <AppSidebar variant={variant} collapsible={collapsible} /> : null}
+      {layoutMode === "double" ? <SecondaryNav /> : null}
       <SidebarInset
         className={cn(
           "[html[data-content-layout=centered]_&>*]:mx-auto",
@@ -47,17 +59,22 @@ function DashboardLayout() {
         <header
           className={cn(
             "flex h-12 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12",
-            // Handle sticky navbar style with conditional classes so blur, background, z-index, and rounded corners remain consistent across all SidebarVariant layouts.
             "[html[data-navbar-style=sticky]_&]:bg-background/50 [html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:backdrop-blur-md",
           )}
         >
           <div className="flex w-full items-center justify-between px-4 lg:px-6">
             <div className="flex items-center gap-1 lg:gap-2">
-              <SidebarTrigger className="-ml-1" />
-              <Separator
-                orientation="vertical"
-                className="mx-2 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center"
-              />
+              {layoutMode === "topnav" ? (
+                <Link to="/dashboard/default" className="flex items-center gap-2 font-semibold">
+                  <BrandedLogo className="size-7" />
+                  <span>{APP_CONFIG.name}</span>
+                </Link>
+              ) : (
+                <>
+                  <SidebarTrigger className="-ml-1" />
+                  <Separator orientation="vertical" className="mx-2 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center" />
+                </>
+              )}
               <SearchDialog />
             </div>
             <div className="flex items-center gap-2">
@@ -68,7 +85,7 @@ function DashboardLayout() {
             </div>
           </div>
         </header>
-        {/* Pages can set data-content-padding="false" to render full-bleed app layouts. */}
+        {showTopNav ? <TopNav /> : null}
         <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
           <Outlet />
         </div>
