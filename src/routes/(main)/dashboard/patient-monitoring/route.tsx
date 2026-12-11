@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { format } from "date-fns";
 import { Network, Printer, Volume2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -12,11 +11,19 @@ import { patients } from "./-components/data";
 import { PatientMonitoring } from "./-components/patient-monitoring";
 
 export const Route = createFileRoute("/(main)/dashboard/patient-monitoring")({
+  loader: () => ({ observedAt: new Date().toISOString() }),
   component: Page,
 });
 
+const observationDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "UTC",
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+});
+
 function Page() {
-  const now = new Date();
+  const { observedAt } = Route.useLoaderData();
 
   return (
     <div
@@ -27,9 +34,9 @@ function Page() {
         <div className="truncate lg:overflow-visible">CENTRAL PATIENT MONITORING</div>
         <div className="whitespace-nowrap">{patients.length} Patients</div>
         <div className="text-muted-foreground col-span-2 flex items-center justify-between gap-5 lg:col-span-1 lg:justify-end">
-          <span className="whitespace-nowrap tabular-nums">
-            {format(now, "dd MMM yyyy")}&nbsp;&nbsp;{format(now, "HH:mm:ss")}
-          </span>
+          <time className="whitespace-nowrap tabular-nums" dateTime={observedAt} title="UTC">
+            {observationDate.format(new Date(observedAt))}&nbsp;&nbsp;{observedAt.slice(11, 19)}
+          </time>
           <Tooltip>
             <TooltipTrigger aria-label="Alarm audio enabled" className="inline-flex" type="button">
               <Volume2 aria-hidden="true" className="size-4" />

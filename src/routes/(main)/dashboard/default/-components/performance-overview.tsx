@@ -246,7 +246,7 @@ export function PerformanceOverview() {
         </CardDescription>
         <CardAction className="flex items-center gap-2">
           <Select defaultValue="quarter" items={performancePeriodItems}>
-            <SelectTrigger size="sm" className="w-28">
+            <SelectTrigger size="sm" aria-label="Performance period" className="w-28">
               <SelectValue placeholder="3 months" />
             </SelectTrigger>
             <SelectContent>
@@ -262,7 +262,7 @@ export function PerformanceOverview() {
           </Select>
 
           <Select defaultValue="all" items={performanceSegmentItems}>
-            <SelectTrigger size="sm" className="w-32">
+            <SelectTrigger size="sm" aria-label="Customer segment" className="w-32">
               <SelectValue placeholder="All segments" />
             </SelectTrigger>
             <SelectContent>
