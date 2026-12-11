@@ -1,144 +1,33 @@
-# TanStack Start Admin Template with TypeScript & Shadcn UI
+# Studio Admin — TanStack Start (Clean Starter)
 
-**Studio Admin** - Includes multiple dashboards, authentication layouts, customizable theme presets, and more.
+Aplicación administrativa limpia construida sobre **Studio Design System**: shell, navegación, layouts, runtime de apariencia, Theme Engine con presets, importación de Design Profiles y Theme Studio incluidos. Sin módulos demostrativos: los dashboards, apps canónicas y galería completa viven en **Studio Showcase** (repositorio `studio-design-system`, carpeta `apps/showcase/`).
 
-<img src="https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard/blob/main/media/dashboard.png?version=5" alt="Dashboard Screenshot">
+## Stack
 
-Most admin templates I found, free or paid, felt cluttered, outdated, or too rigid. I built this as a cleaner alternative with features often missing in others, such as theme toggling and layout controls, while keeping the design modern, minimal, and flexible.
+- TanStack Start (SSR) + React 19 + TypeScript, Vite 8
+- Base UI + Tailwind CSS 4 (primitives shadcn en `src/components/ui`)
+- TanStack Router con rutas tipadas; TanStack Table para el patrón DataTable
 
-> **View demo:** [studio admin](https://studio-admin.arhamkhnz.com)
+## Incluye
 
-> [!NOTE]
-> Looking for the Next.js version? Check out [arhamkhnz/next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard).
->
-> Looking for the Next.js Base UI version? Check out [arhamkhnz/next-shadcn-admin-dashboard-baseui](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-baseui).
->
-> Looking for the Next.js React Aria version? Check out [arhamkhnz/next-shadcn-admin-dashboard-aria](https://github.com/arhamkhnz/next-shadcn-admin-dashboard-aria).
+- App Shell con navegación lateral, header y layouts
+- Autenticación (v1/v2) y páginas de estado
+- Panel limpio sin estadísticas inventadas + recurso funcional de clientes (tabla, formularios validados, detalle)
+- Theme Studio (`/dashboard/theme-studio`): presets inmutables, temas personalizados con herencia, importación/exportación JSON/CSS y Design Profiles
+- Núcleo visual portable en `src/studio-theme-engine`, `src/studio-theme-editor` y `src/studio-patterns` (copias verbatim del engine central)
 
-> [!TIP]
-> If you're looking for individual blocks, please refer to [Studio Blocks](https://studio-blocks.arhamkhnz.com/).
+## Desarrollo
 
-## Features
-
-- Built with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and Shadcn UI  
-- Responsive and mobile-friendly  
-- Customizable theme presets (light/dark modes with color schemes like Tangerine, Brutalist, and more)  
-- Flexible layouts (collapsible sidebar, variable content widths)  
-- Authentication flows and screens  
-- Prebuilt dashboards (Default, CRM, Finance, Analytics, Productivity) plus legacy variants  
-- Role-Based Access Control (RBAC) with config-driven UI and multi-tenant support *(planned)*  
-
-> [!NOTE]
-> The default dashboard uses the **shadcn neutral** theme.  
-> It also includes additional color presets inspired by [Tweakcn](https://tweakcn.com):  
->
-> - Tangerine  
-> - Neo Brutalism  
-> - Soft Pop  
->
-> You can create more presets by following the same structure as the existing ones.
-
-## Tech Stack
-
-- **Framework**: TanStack Start, React 19, TypeScript, Tailwind CSS v4  
-- **UI Components**: Shadcn UI  
-- **Validation**: Zod  
-- **Forms & State Management**: React Hook Form, Zustand  
-- **Tables & Data Handling**: TanStack Table  
-- **Tooling & DX**: Vite, Nitro, Biome, Husky  
-
-## Screens
-
-### Available
-- Default Dashboard  
-- CRM Dashboard  
-- Finance Dashboard  
-- Analytics Dashboard  
-- Productivity Dashboard  
-- E-commerce Dashboard  
-- Academy Dashboard  
-- Logistics Dashboard  
-- Infrastructure Dashboard  
-- File Manager  
-- Patient Monitoring  
-- Crypto Dashboard  
-- HR Dashboard  
-- Products Page  
-- Profile  
-- Email Page  
-- Chat Page  
-- Calendar Page  
-- Kanban Board
-- Tasks Page
-- Invoice Page
-- Users Management
-- Roles Management
-- Authentication (4 screens)
-- Legacy: Default v1, CRM v1, Finance v1, Analytics v1
-
-### Planned
-- Healthcare Dashboard
-- POS Dashboard
-- Restaurant Dashboard
-- Hotel Dashboard
-
-## Colocation File System Architecture
-
-This project follows a **colocation-based architecture** each feature keeps its own pages, components, and logic inside its route folder.  
-Shared UI, hooks, and configuration live at the top level, making the codebase modular, scalable, and easier to maintain as the app grows.
-
-For a full breakdown of the routing structure, see the [TanStack Router File-Based Routing documentation](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).
-
-## Getting Started
-
-You can run this project locally, or deploy it instantly with Vercel.
-
-### Deploy with Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farhamkhnz%2Ftanstack-shadcn-admin-dashboard)
-
-_Deploy your own copy with one click._
-
-### Run locally
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/JhonMA82/studio-admin-tanstack.git
-   ```
-   
-2. **Navigate into the project**
-   ```bash
-    cd studio-admin-tanstack
-   ```
-   
-3. **Install dependencies**
-   ```bash
-    npm install
-   ```
-
-4. **Start the development server**
-   ```bash
-    npm run dev
-   ```
-
-Your app will be running at [http://localhost:3000](http://localhost:3000)
-
-### Formatting and Linting
-
-Format, lint, and organize imports
 ```bash
-npx @biomejs/biome check --write
+npm ci
+npm run dev     # http://localhost:3000
+npm run build
+npm run types:check
 ```
-> For more information on available rules, fixes, and CLI options, refer to the [Biome documentation](https://biomejs.dev/).
 
----
+## Sistema de diseño
 
-> [!IMPORTANT]  
-> This project is updated frequently. If you’re working from a fork or an older clone, pull the latest changes before syncing. Some updates may include breaking changes.
+Una sola fuente de verdad: https://github.com/JhonMA82/studio-design-system
+(contrato de tokens, Theme Engine, patrones, registry `@studio`, skills de agente y Reference Matrix generada). Las capacidades bajo demanda —calendario, kanban, chat, correo, file manager, gráficas especializadas— se instalan desde el registry o se construyen como dominio; no vienen preinstaladas.
 
----
-
-Contributions are welcome. Feel free to open issues, feature requests, or start a discussion.
-
-
-**Happy Vibe Coding!**
+Este repositorio es un GitHub Template: úsalo para crear aplicaciones nuevas y concentra tu trabajo en el dominio.
