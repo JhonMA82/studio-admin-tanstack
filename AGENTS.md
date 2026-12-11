@@ -55,7 +55,6 @@ npm run format
 npm run check
 npm run check:fix
 npm run generate-routes
-npm run generate:presets
 ```
 
 There is currently no automated test command. Run build, lint, check, typecheck, or other validation commands only when the user explicitly requests that validation.
