@@ -15,7 +15,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run generate-routes
+      - run: npm run build
       - run: git diff --exit-code -- src/routeTree.gen.ts
       - run: npm run types:check
-      - run: npm run build
