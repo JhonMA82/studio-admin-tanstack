@@ -103,12 +103,12 @@ _Deploy your own copy with one click._
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard.git
+   git clone https://github.com/JhonMA82/studio-admin-tanstack.git
    ```
    
 2. **Navigate into the project**
    ```bash
-    cd tanstack-shadcn-admin-dashboard
+    cd studio-admin-tanstack
    ```
    
 3. **Install dependencies**

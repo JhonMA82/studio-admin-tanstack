@@ -15,10 +15,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run generate-routes
-      - name: Typecheck (4 known upstream errors are the verified baseline)
-        run: |
-          set +e
-          ./node_modules/.bin/tsc --noEmit 2>&1 | tee /tmp/tsc.log
-          test $(grep -c "error TS" /tmp/tsc.log || true) -eq 4
       - run: npm run build
+      - run: git diff --exit-code -- src/routeTree.gen.ts
+      - run: npm run types:check
