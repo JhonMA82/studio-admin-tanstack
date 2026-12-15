@@ -50,3 +50,14 @@ Una sola fuente de verdad: https://github.com/JhonMA82/studio-design-system
 (contrato de tokens, Theme Engine, patrones, registry `@studio`, skills de agente y Reference Matrix generada). Las capacidades bajo demanda —calendario, kanban, chat, correo, file manager, gráficas especializadas— se instalan desde el registry o se construyen como dominio; no vienen preinstaladas.
 
 Este repositorio es un GitHub Template: úsalo para crear aplicaciones nuevas y concentra tu trabajo en el dominio.
+
+## Créditos
+
+Este template se construye sobre **Studio Admin**, el trabajo de **Mohammed Arham Khan** ([@arhamkhnz](https://github.com/arhamkhnz)), publicado bajo licencia MIT.
+
+- Plantilla TanStack Start original: [tanstack-shadcn-admin-dashboard](https://github.com/arhamkhnz/tanstack-shadcn-admin-dashboard)
+- Familia Next.js de la que deriva el sistema visual: [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard)
+
+Copyright (c) Mohammed Arham Khan. La procedencia por commit y la atribución completa están en el repositorio central: [studio-design-system/docs/audit/upstream-provenance.md](https://github.com/JhonMA82/studio-design-system/blob/main/docs/audit/upstream-provenance.md). Este repositorio conserva su aviso de licencia MIT.
+
+
